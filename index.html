@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WALA LANG</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #111, #302040);
+        overflow: hidden;
+    }
+
+    .card {
+        text-align: center;
+        padding: 40px;
+        border-radius: 25px;
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: blur(15px);
+        box-shadow: 0 0 40px rgba(180,80,255,0.3);
+    }
+
+    h1 {
+        color: white;
+        margin-bottom: 25px;
+    }
+
+    button {
+        border: none;
+        padding: 15px 35px;
+        border-radius: 50px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        color: white;
+        background: linear-gradient(90deg, #8e2de2, #ff0080);
+        box-shadow: 0 0 20px rgba(255,0,150,0.4);
+        transition: .2s;
+    }
+
+    button:hover {
+        transform: scale(1.08);
+    }
+
+    button:active {
+        transform: scale(.95);
+    }
+
+    #message {
+        position: fixed;
+        inset: 0;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        background: rgba(0,0,0,.65);
+        backdrop-filter: blur(8px);
+    }
+
+    .popup {
+        background: #18121f;
+        color: white;
+        padding: 35px;
+        border-radius: 25px;
+        text-align: center;
+        width: 85%;
+        max-width: 400px;
+        box-shadow: 0 0 50px #ff0080;
+        animation: pop .35s ease;
+    }
+
+    .popup h2 {
+        font-size: 32px;
+        margin: 0 0 15px;
+    }
+
+    .popup p {
+        font-size: 20px;
+        margin-bottom: 25px;
+    }
+
+    .close {
+        background: #333;
+        box-shadow: none;
+        padding: 10px 25px;
+        font-size: 15px;
+    }
+
+    @keyframes pop {
+        from {
+            transform: scale(.3) rotate(-8deg);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1) rotate(0);
+            opacity: 1;
+        }
+    }
+
+    .emoji {
+        position: absolute;
+        font-size: 30px;
+        animation: fall 2s linear forwards;
+    }
+
+    @keyframes fall {
+        from {
+            transform: translateY(-100px) rotate(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>CLICK THIS</h1>
+    <button onclick="showMessage()">CLICK HERE</button>
+</div>
+
+<div id="message">
+    <div class="popup">
+        <h2>😂HULA KA PAK U HAHAHAH😂</h2>
+        <p>Bat mo kasi pinindot bakla kaba HAHAHAH</p>
+        <button class="close" onclick="closeMessage()">Close</button>
+    </div>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("message").style.display = "flex";
+
+    for (let i = 0; i < 25; i++) {
+        let e = document.createElement("div");
+        e.className = "emoji";
+        e.innerHTML = ["😂","💀","🤣"][Math.floor(Math.random()*4)];
+
+        e.style.left = Math.random() * 100 + "vw";
+        e.style.animationDelay = Math.random() * .5 + "s";
+
+        document.body.appendChild(e);
+
+        setTimeout(() => e.remove(), 2500);
+    }
+}
+
+function closeMessage() {
+    document.getElementById("message").style.display = "none";
+}
+</script>
+
+</body>
+</html>
